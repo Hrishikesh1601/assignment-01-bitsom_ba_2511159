@@ -1,0 +1,209 @@
+Assignment No:1
+
+ID:bitsom_ba_2511159_Patil_Hrishikesh_Answers.
+
+PART 1: DESCRIPTIVE ANALYTICS & DISTRIBUTION ANALYSIS
+
+QUESTION 1.1 ANSWER:
+
+1.Excel Formula for Mean: =AVERAGE(fitlife_sessions!B2:B271)
+Calculated Mean: 32.89
+
+2.Excel Formula for Median: =MEDIAN(fitlife_sessions!B2:B271)
+Calculated Median: 33.20
+
+3.Excel Formula for Standard Deviation: =STDEV.S(fitlife_sessions!B2:B271)
+Calculated Standard Deviation: 6.44
+
+4.Excel Formula for Minimum: =MIN(fitlife_sessions!B2:B271)
+Calculated Minimum: 20
+
+5.Excel Formula for Maximum: =MAX(fitlife_sessions!B2:B271)
+Calculated Maximum: 50
+
+Interpretation:
+1.The average session duration is approximately 32.89 minutes, having a median of 33.20 minutes, means symmetric distribution of user session lengths across the dataset.
+2.A standard deviation of 6.44 minutes indicating that session lengths typically vary within a moderate range, reflecting relatively consistent patterns of usage.
+3.This level of sustained interaction suggests that the platform successfully maintains user interest.
+
+
+QUESTION 1.2 ANSWER:
+
+1.Excel Formula for Bin 1 (20 to <25): =COUNTIFS(fitlife_sessions!$B$2:$B271,">=20",fitlife_sessions!$B$2:$B271,"<25")
+Count in Bin 1: 33
+2.Excel Formula for Bin 2 (25 to <30): =COUNTIFS(fitlife_sessions!B2:B271,">=25",fitlife_sessions!B2:B271,"<30")
+Count in Bin 2: 61
+3.Excel Formula for Bin 3 (30 to <35): =COUNTIFS(fitlife_sessions!B2:B271,">=30",fitlife_sessions!B2:B271,"<35")
+Count in Bin 3: 72
+4.Excel Formula for Bin 4 (35 to <40): =COUNTIFS(fitlife_sessions!B2:B271,">=35",fitlife_sessions!B2:B271,"<40")
+Count in Bin 4: 70
+5.Excel Formula for Bin 5 (40 to <45): =COUNTIFS(fitlife_sessions!B2:B271,">=40",fitlife_sessions!B2:B271,"<45")
+Count in Bin 5: 23
+6.Excel Formula for Bin 6 (45 to 50): =COUNTIFS(fitlife_sessions!B2:B271,">=45",fitlife_sessions!B2:B271,"<=50")
+Count in Bin 6: 11
+
+Total count check:270
+
+Assessment of Normal Distribution:
+1.The distribution appears to be approximately normal, bell-shaped pattern with the majority of observations clustered in the center.
+2.Specifically, the counts increase toward the middle bins (30-40 minutes) and decrease symmetrically toward the lower and upper extremes of the duration range.
+
+
+QUESTION 1.3 ANSWER:
+
+1.Mean (from Q1.1): 32.89
+2.Standard Deviation (from Q1.1): 6.44
+3.Excel Formula for P(X \le 42): =NORM.DIST(42, 32.89, 6.44, TRUE) Calculated value: 0.9214
+4.Excel Formula for P(X \le 28): =NORM.DIST(28, 32.89, 6.44, TRUE) Calculated value: 0.2235
+5.Calculation for P(28 < X < 42): 0.9214 - 0.2235 Final Probability: 0.6979 Final Percentage: 69.79\%
+
+Interpretation:
+This calculation indicates that approximately 69.79% of the user sessions are expected to last between 28 and 42 minutes.
+Based on the normal distribution model, it is highly likely that a randomly selected session will fall within this specific duration range rather than being exceptionally short or long.
+
+
+
+
+
+QUESTION 2.1 ANSWER:
+
+Null Hypothesis (H₀): The actual mean retention rate is equal to 70%.
+Written as: H₀: μ = 70
+Alternative Hypothesis H1 : The actual mean retention rate is significantly different from 70%.
+Written as:H1 :μ ≠ 70
+Test Type: Two-tailed
+Significance Level (α): 0.05
+
+QUESTION 2.2 ANSWER:
+
+Step 1 - Given values entered in Excel:Sample mean (X̄): 68.5,Hypothesized mean (μ₀): 70,Sample standard deviation (s): 8.2,Sample size (n): 180
+Step 2 - Calculate Standard Error:Excel Formula: =8.2/SQRT(180),Standard Error: 0.6112,                         
+Step 3 - Calculate t-statistic:Excel Formula: =(68.5-70)/0.6112,t-statistic: -2.4542,                                     
+Step 4 - Calculate degrees of freedom:Formula: =180-1,Formula: =180-1,df: 179,                                  
+Calculate p-value: If p-value < 0.05, reject H₀ 
+If p-value >=0.05, fail to reject H₀,Your p-value: 0.0151,Your Decision: Reject H₀.
+
+
+QUESTION 2.3 ANSWER:
+Decision Rule:
+If p-value < 0.05, reject H₀
+If p-value ≥ 0.05, fail to reject H₀
+Your p-value: [Your value from Q2.2]
+Your Decision: [Write exactly either "Reject H₀" or "Fail to reject H₀"]
+
+If p-value < 0.05, reject H₀ 
+If p-value >=0.05, fail to reject H₀,Your p-value: 0.0151,Your Decision: Reject H₀.
+
+Statistical Interpretation:
+
+1.Since the p-value (0.0151) is less than the significance level (0.05), we have sufficient evidence to reject the null hypothesis.
+2.The difference between the sample mean (68.5) and the hypothesized mean (70) is statistically significant and unlikely to have occurred by random chance.
+
+Business Interpretation:
+1.The analysis suggests that the actual performance is significantly lower than the target value of 70.
+2.Management should investigate the factors causing this 1.5-unit shortfall, as it is a statistically valid decrease rather than a minor fluctuation.
+3.Strategies should be implemented to address the gap and bring the population mean back in line with the hypothesized target.
+
+
+
+
+QUESTION 3.1 ANSWER:
+
+Null Hypothesis (H0): There is no significant difference in the mean engagement score between the standard onboarding (Group A) and the personalized onboarding (Group B).
+Written as: H0: μA = μB (or μA -μB  = 0)
+Alternative Hypothesis (H1): There is a significant difference in the mean engagement score between the standard onboarding (Group A) and the personalized onboarding (Group B).
+Written as: H1:μA ≠μB (or μA - μB ≠ 0)
+Test Type: Two-Sample t-Test assuming Unequal Variances.
+Significance Level (\alpha): 0.05
+
+​QUESTION 3.2 ANSWER
+​GROUP A (Control) Statistics:
+​Excel Formula for Mean: =AVERAGEIF(ab_test_results!$B2:$B401,"A",ab_test_results!$C2:$C401)
+​Mean for Group A: 68.52	
+
+​Excel Formula for Standard Deviation: =STDEV.S(FILTER(ab_test_results!$C2:$C401,ab_test_results!$B2:$B401="A"))
+​Standard Deviation for Group A: 12.67
+
+​Sample size for Group A (n_A): 200
+
+​GROUP B (Treatment) Statistics:
+​Excel Formula for Mean: =AVERAGEIF(ab_test_results!$B2:$B401,"B",ab_test_results!$C2:$C401)
+​Mean for Group B: 72.54
+
+​Excel Formula for Standard Deviation: =STDEV.S(FILTER(ab_test_results!$C2:$C401,ab_test_results!$B2:$B401="B"))
+​Standard Deviation for Group B: 11.77
+
+​Sample size for Group B (n_B): 200
+
+​Difference in Means (Mean_B - Mean_A): 4.02
+
+
+​QUESTION 3.3 ANSWER
+
+​From Excel t-Test output:
+​t-statistic: -3.2909
+​p-value (Two-tail): 0.0011
+​df (degrees of freedom): 396	
+
+
+​Statistical Conclusion:
+
+There is a statistically significant difference between Group A and Group B.
+The observed difference is likely not due to random chance.
+
+​Business Recommendation:
+​Implement the changes from Group B as they lead to a measurable improvement in engagement scores. The statistical evidence suggests that Group B's method is more effective than the current method (Group A).
+​Further Testing: Since the result is highly significant (p < 0.01), further testing for the same variables may not be required, but segmenting the data could provide insights into which specific user demographics responded best to the change.
+
+
+
+
+QUESTION 4.1 ANSWER:
+REGRESSION EQUATION:
+
+monthly\_revenue = 44.9809 + 0.0643 \times active\_subscribers + 1.7023 \times avg\_session\_duration + 24.6885 \times city\_population + 26.1460 \times has\_influencer
+
+Where:
+​Intercept = 44.9809
+​Coefficient for active_subscribers = 0.0643
+​Coefficient for avg_session_duration = 1.7023
+​Coefficient for city_population = 24.6885
+​Coefficient for has_influencer = 26.1460
+
+​MODEL STATISTICS:
+​R-squared = 0.941
+​Adjusted R-squared = 0.937
+
+​P-VALUES:
+​p-value for active_subscribers = 0.000
+​p-value for avg_session_duration = 0.002
+​p-value for city_population = 0.086
+​p-value for has_influencer = 0.000
+
+​SIGNIFICANT VARIABLES (at α = 0.05):
+
+​1.active_subscribers
+​2.avg_session_duration
+​3.has_influencer
+
+
+
+
+QUESTION 4.2 ANSWER:
+​1.R-squared Interpretation:
+​Approximately 94.1\% of the total variation in monthly_revenue is explained by the four independent variables in the model.
+​The high R^2 value indicates that the model has a very strong fit and is highly effective at predicting revenue.
+
+​2.Coefficient Interpretation for active_subscribers:
+​Positive Impact: There is a positive relationship; as the number of active subscribers increases, monthly revenue also increases.
+​Magnitude: For every 1 additional active subscriber, the monthly revenue is expected to increase by approximately 0.0643 units, holding all other variables constant.
+​Statistical Significance: With a p-value of 0.000, this variable is a highly significant driver of revenue.
+
+​3.Coefficient Interpretation for has_influencer:
+​Categorical Boost: The presence of an influencer (has_influencer = 1) is associated with an average increase of 26.146 units in monthly revenue compared to cities without one.
+​Strong Effect: This is one of the most substantial coefficients in the model, indicating that influencer presence has a high impact on revenue generation.
+​Statistical Significance: It is highly significant (p < 0.001), suggesting that influencer marketing is a reliable predictor of higher revenue.
+
+​4.Business Insight:
+​Scale and Engagement: Since both subscriber count and session duration are significant, the business should focus on both user acquisition and improving engagement within the app/service.
+​Influencer Strategy: The substantial coefficient for influencers suggests that expanding influencer partnerships to cities currently without them could be a highly effective strategy for driving revenue growth.
